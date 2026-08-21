@@ -1,0 +1,19 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./backend-data:/data
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:sqlite:/data/data.db
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+
+volumes:
+  backend-data:
+    driver: local
